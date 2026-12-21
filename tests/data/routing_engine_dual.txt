@@ -1,0 +1,81 @@
+noc@mx-core1-lab> show chassis routing-engine
+Routing Engine status:
+  Slot 0:
+    Current state                  Master
+    Election priority              Master (default)
+    Temperature                 33 degrees C / 91 degrees F
+    CPU temperature             42 degrees C / 108 degrees F
+    DRAM                      16349 MB (16384 MB installed)
+    Memory utilization          23 percent
+    5 sec CPU utilization:
+      User                       4 percent
+      Background                 0 percent
+      Kernel                     3 percent
+      Interrupt                  1 percent
+      Idle                      92 percent
+    1 min CPU utilization:
+      User                       3 percent
+      Background                 0 percent
+      Kernel                     3 percent
+      Interrupt                  1 percent
+      Idle                      93 percent
+    5 min CPU utilization:
+      User                       3 percent
+      Background                 0 percent
+      Kernel                     2 percent
+      Interrupt                  0 percent
+      Idle                      95 percent
+    15 min CPU utilization:
+      User                       3 percent
+      Background                 0 percent
+      Kernel                     2 percent
+      Interrupt                  0 percent
+      Idle                      95 percent
+    Model                          RE-S-1800x4
+    Serial ID                      9009140871
+    Start time                     2026-09-14 03:20:01 UTC
+    Uptime                         98 days, 8 hours, 27 minutes, 14 seconds
+    Last reboot reason             0x1:power cycle/failure
+    Load averages:                 1 minute   5 minute  15 minute
+                                        0.22       0.18       0.15
+Routing Engine status:
+  Slot 1:
+    Current state                  Backup
+    Election priority              Backup (default)
+    Temperature                 31 degrees C / 88 degrees F
+    CPU temperature             38 degrees C / 100 degrees F
+    DRAM                      16349 MB (16384 MB installed)
+    Memory utilization          17 percent
+    5 sec CPU utilization:
+      User                       0 percent
+      Background                 0 percent
+      Kernel                     1 percent
+      Interrupt                  0 percent
+      Idle                      99 percent
+    1 min CPU utilization:
+      User                       0 percent
+      Background                 0 percent
+      Kernel                     1 percent
+      Interrupt                  0 percent
+      Idle                      99 percent
+    5 min CPU utilization:
+      User                       0 percent
+      Background                 0 percent
+      Kernel                     1 percent
+      Interrupt                  0 percent
+      Idle                      99 percent
+    15 min CPU utilization:
+      User                       0 percent
+      Background                 0 percent
+      Kernel                     0 percent
+      Interrupt                  0 percent
+      Idle                     100 percent
+    Model                          RE-S-1800x4
+    Serial ID                      9009140902
+    Start time                     2026-11-30 01:05:40 UTC
+    Uptime                         21 days, 10 hours, 41 minutes, 35 seconds
+    Last reboot reason             Router rebooted after a normal shutdown.
+    Load averages:                 1 minute   5 minute  15 minute
+                                        0.02       0.03       0.00
+
+noc@mx-core1-lab>

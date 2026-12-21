@@ -1,0 +1,81 @@
+noc@mx-edge1-lab> show chassis routing-engine
+Routing Engine status:
+  Slot 0:
+    Current state                  Master
+    Election priority              Master (default)
+    Temperature                 44 degrees C / 111 degrees F
+    CPU temperature             61 degrees C / 142 degrees F
+    DRAM                      16349 MB (16384 MB installed)
+    Memory utilization          54 percent
+    5 sec CPU utilization:
+      User                       9 percent
+      Background                 0 percent
+      Kernel                    71 percent
+      Interrupt                 12 percent
+      Idle                       8 percent
+    1 min CPU utilization:
+      User                      11 percent
+      Background                 0 percent
+      Kernel                    64 percent
+      Interrupt                 10 percent
+      Idle                      15 percent
+    5 min CPU utilization:
+      User                       8 percent
+      Background                 0 percent
+      Kernel                    39 percent
+      Interrupt                  6 percent
+      Idle                      47 percent
+    15 min CPU utilization:
+      User                       5 percent
+      Background                 0 percent
+      Kernel                    18 percent
+      Interrupt                  3 percent
+      Idle                      74 percent
+    Model                          RE-S-1800x4
+    Serial ID                      9009151266
+    Start time                     2026-10-19 02:11:48 UTC
+    Uptime                         63 days, 9 hours, 12 minutes, 3 seconds
+    Last reboot reason             0x1:power cycle/failure
+    Load averages:                 1 minute   5 minute  15 minute
+                                        5.87       3.41       1.52
+Routing Engine status:
+  Slot 1:
+    Current state                  Backup
+    Election priority              Backup (default)
+    Temperature                 32 degrees C / 90 degrees F
+    CPU temperature             39 degrees C / 102 degrees F
+    DRAM                      16349 MB (16384 MB installed)
+    Memory utilization          18 percent
+    5 sec CPU utilization:
+      User                       0 percent
+      Background                 0 percent
+      Kernel                     2 percent
+      Interrupt                  0 percent
+      Idle                      98 percent
+    1 min CPU utilization:
+      User                       0 percent
+      Background                 0 percent
+      Kernel                     1 percent
+      Interrupt                  0 percent
+      Idle                      99 percent
+    5 min CPU utilization:
+      User                       0 percent
+      Background                 0 percent
+      Kernel                     1 percent
+      Interrupt                  0 percent
+      Idle                      99 percent
+    15 min CPU utilization:
+      User                       0 percent
+      Background                 0 percent
+      Kernel                     1 percent
+      Interrupt                  0 percent
+      Idle                      99 percent
+    Model                          RE-S-1800x4
+    Serial ID                      9009151301
+    Start time                     2026-10-19 02:12:30 UTC
+    Uptime                         63 days, 9 hours, 11 minutes, 21 seconds
+    Last reboot reason             0x1:power cycle/failure
+    Load averages:                 1 minute   5 minute  15 minute
+                                        0.04       0.03       0.01
+
+noc@mx-edge1-lab>

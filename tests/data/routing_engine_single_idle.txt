@@ -1,0 +1,39 @@
+noc@mx80-edge3-lab> show chassis routing-engine
+Routing Engine status:
+    Temperature                 37 degrees C / 99 degrees F
+    CPU temperature             47 degrees C / 117 degrees F
+    DRAM                      2048 MB (2048 MB installed)
+    Memory utilization          41 percent
+    5 sec CPU utilization:
+      User                       1 percent
+      Background                 0 percent
+      Kernel                     2 percent
+      Interrupt                  0 percent
+      Idle                      97 percent
+    1 min CPU utilization:
+      User                       1 percent
+      Background                 0 percent
+      Kernel                     2 percent
+      Interrupt                  0 percent
+      Idle                      97 percent
+    5 min CPU utilization:
+      User                       1 percent
+      Background                 0 percent
+      Kernel                     1 percent
+      Interrupt                  0 percent
+      Idle                      98 percent
+    15 min CPU utilization:
+      User                       1 percent
+      Background                 0 percent
+      Kernel                     1 percent
+      Interrupt                  0 percent
+      Idle                      98 percent
+    Model                          RE-MX80
+    Serial ID                      S/N LAB0003417
+    Start time                     2026-07-02 22:14:09 UTC
+    Uptime                         171 days, 13 hours, 31 minutes, 6 seconds
+    Last reboot reason             Router rebooted after a normal shutdown.
+    Load averages:                 1 minute   5 minute  15 minute
+                                        0.11       0.08       0.02
+
+noc@mx80-edge3-lab>

@@ -1,0 +1,12 @@
+{master}
+noc@mx-core2-lab> show chassis alarms | no-more
+1 alarms currently active
+Alarm time               Class  Description
+2026-12-21 03:05:51 UTC  Major  FPC 2 Major Errors
+
+{master}
+noc@mx-core2-lab> show system alarms
+No alarms currently active
+
+{master}
+noc@mx-core2-lab>

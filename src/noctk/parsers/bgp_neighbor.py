@@ -123,6 +123,14 @@ def _peer_address(line: str) -> str | None:
     return address if is_ip_address(address) else None
 
 
+def looks_like_bgp_neighbor(text: str) -> bool:
+    """True if ``text`` has a ``Peer: <address> AS ...`` line.
+
+    A cheap check for telling outputs apart; it does not parse.
+    """
+    return any(_peer_address(line) is not None for line in text.splitlines())
+
+
 def _parse_tables(lines: Sequence[str]) -> tuple[NeighborTable, ...]:
     tables: list[NeighborTable] = []
     name: str | None = None

@@ -103,6 +103,17 @@ def test_filters_are_stored_with_the_parser(reg: Registry) -> None:
     assert reg.get("a").filters["shout"].apply("ok") == "OK"
 
 
+def test_filter_takes_no_number_unless_it_has_a_default(reg: Registry) -> None:
+    plain = Filter(help="x", apply=lambda result: result)
+    numbered = Filter(help="x", apply=lambda result, n: result * int(n), default=2)
+    reg.register(name="a", command="show a", filters={"p": plain, "n": numbered})(
+        lambda text: text
+    )
+    assert reg.get("a").filters["p"].default is None
+    assert reg.get("a").filters["n"].default == 2
+    assert reg.get("a").filters["n"].apply("ab", 3) == "ababab"
+
+
 def test_parser_without_filters_has_none(reg: Registry) -> None:
     reg.register(name="a", command="show a")(lambda text: text)
     assert reg.get("a").filters == {}

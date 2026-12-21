@@ -151,6 +151,14 @@ def _with_routes(peer: BgpPeer, extra: PeerRoutes) -> BgpPeer:
     )
 
 
+def looks_like_bgp_summary(text: str) -> bool:
+    """True if ``text`` has the ``Groups: ... Peers: ... Down peers:`` line.
+
+    A cheap check for telling outputs apart; it does not parse.
+    """
+    return any(_GROUPS_RE.match(line.strip()) for line in text.splitlines())
+
+
 def render_bgp_summary(summary: BgpSummary) -> str:
     """Return the summary as plain-text tables."""
     blocks = [

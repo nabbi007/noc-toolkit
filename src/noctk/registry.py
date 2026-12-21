@@ -39,6 +39,10 @@ class ParserRegistrationError(Exception):
     """A parser could not be registered."""
 
 
+class FilterValueError(ValueError):
+    """The number given to a filter is not one it can use."""
+
+
 class UnknownParserError(KeyError):
     """No parser is registered under the requested name."""
 
@@ -52,10 +56,15 @@ class Filter:
 
     ``apply`` takes the parser's result and returns a result of the same
     type, so the filter works for text and JSON output alike.
+
+    A filter with a ``default`` takes an optional number on the command line
+    (``--busy`` or ``--busy 90``). Its ``apply`` is called with the result
+    and that number, and raises FilterValueError for a number it cannot use.
     """
 
     help: str
-    apply: Callable[[Any], Any]
+    apply: Callable[..., Any]
+    default: float | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,0 +1,14 @@
+noc@mx-edge2-lab> show chassis alarms
+3 alarms currently active
+Alarm time               Class  Description
+2026-12-21 06:42:17 UTC  Major  Fan Tray 1 Fan 3 Failed
+2026-12-21 06:41:55 UTC  Major  PEM 2 Input Failure
+2026-12-18 23:10:04 UTC  Minor  PEM 3 Not Present
+
+noc@mx-edge2-lab> show system alarms
+2 alarms currently active
+Alarm time               Class  Description
+2026-12-19 00:00:12 UTC  Minor  License for feature scale-subscriber(52) usage exceeds the license count
+2026-11-02 11:47:30 UTC  Minor  Rescue configuration is not set
+
+noc@mx-edge2-lab>

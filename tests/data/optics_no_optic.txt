@@ -1,0 +1,5 @@
+noc@mx-edge1-lab> show interfaces diagnostics optics xe-0/1/5
+Physical interface: xe-0/1/5
+    Optical diagnostics                       :  N/A
+
+noc@mx-edge1-lab>

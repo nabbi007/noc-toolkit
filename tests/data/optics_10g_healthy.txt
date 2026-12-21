@@ -1,0 +1,49 @@
+noc@mx-edge1-lab> show interfaces diagnostics optics xe-0/1/2
+Physical interface: xe-0/1/2
+    Laser bias current                        :  6.524 mA
+    Laser output power                        :  0.5821 mW / -2.35 dBm
+    Module temperature                        :  34 degrees C / 93 degrees F
+    Module voltage                            :  3.3110 V
+    Receiver signal average optical power     :  0.4613 mW / -3.36 dBm
+    Laser bias current high alarm             :  Off
+    Laser bias current low alarm              :  Off
+    Laser bias current high warning           :  Off
+    Laser bias current low warning            :  Off
+    Laser output power high alarm             :  Off
+    Laser output power low alarm              :  Off
+    Laser output power high warning           :  Off
+    Laser output power low warning            :  Off
+    Module temperature high alarm             :  Off
+    Module temperature low alarm              :  Off
+    Module temperature high warning           :  Off
+    Module temperature low warning            :  Off
+    Module voltage high alarm                 :  Off
+    Module voltage low alarm                  :  Off
+    Module voltage high warning               :  Off
+    Module voltage low warning                :  Off
+    Laser rx power high alarm                 :  Off
+    Laser rx power low alarm                  :  Off
+    Laser rx power high warning               :  Off
+    Laser rx power low warning                :  Off
+    Laser bias current high alarm threshold   :  11.800 mA
+    Laser bias current low alarm threshold    :  4.000 mA
+    Laser bias current high warning threshold :  10.800 mA
+    Laser bias current low warning threshold  :  5.000 mA
+    Laser output power high alarm threshold   :  1.4125 mW / 1.50 dBm
+    Laser output power low alarm threshold    :  0.0740 mW / -11.31 dBm
+    Laser output power high warning threshold :  0.7063 mW / -1.51 dBm
+    Laser output power low warning threshold  :  0.1862 mW / -7.30 dBm
+    Module temperature high alarm threshold   :  78 degrees C / 172 degrees F
+    Module temperature low alarm threshold    :  -13 degrees C / 9 degrees F
+    Module temperature high warning threshold :  73 degrees C / 163 degrees F
+    Module temperature low warning threshold  :  -8 degrees C / 18 degrees F
+    Module voltage high alarm threshold       :  3.700 V
+    Module voltage low alarm threshold        :  2.900 V
+    Module voltage high warning threshold     :  3.600 V
+    Module voltage low warning threshold      :  3.000 V
+    Laser rx power high alarm threshold       :  1.2589 mW / 1.00 dBm
+    Laser rx power low alarm threshold        :  0.0100 mW / -20.00 dBm
+    Laser rx power high warning threshold     :  0.7943 mW / -1.00 dBm
+    Laser rx power low warning threshold      :  0.0158 mW / -18.01 dBm
+
+noc@mx-edge1-lab>

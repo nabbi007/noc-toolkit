@@ -1,0 +1,4 @@
+noc@mx80-edge3-lab> show chassis alarms
+No alarms currently active
+
+noc@mx80-edge3-lab>
