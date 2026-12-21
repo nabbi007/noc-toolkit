@@ -1,0 +1,18 @@
+noc@core2-lab> show bgp neighbor 192.0.2.21
+Peer: 192.0.2.21 AS 64521      Local: 192.0.2.22 AS 64600
+  Description: TRANSIT-B backup link
+  Group: EBGP-TRANSIT          Routing-Instance: master
+  Forwarding routing-instance: master
+  Type: External    State: Active         Flags: <>
+  Last State: Idle          Last Event: Start
+  Last Error: Hold Timer Expired Error
+  Export: [ EXPORT-TRANSIT ] Import: [ IMPORT-TRANSIT ]
+  Options: <Preference LocalAddress PeerAS Refresh>
+  Options: <GracefulShutdownRcv>
+  Local Address: 192.0.2.22 Holdtime: 90 Preference: 170
+  Graceful Shutdown Receiver local-preference: 0
+  Number of flaps: 3
+  Last flap event: HoldTime
+  Error: 'Hold Timer Expired Error' Sent: 3 Recv: 0
+
+noc@core2-lab>

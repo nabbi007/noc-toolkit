@@ -1,0 +1,13 @@
+noc@mx-edge1-lab> show interfaces terse | match "xe-|et-"
+xe-0/1/0                up    up
+xe-0/1/0.0              up    up   inet     198.51.100.129/28
+xe-0/1/1                up    up
+xe-0/1/1.0              up    up   aenet    --> ae1.0
+xe-0/1/2                up    down
+xe-0/1/2.0              up    down aenet    --> ae1.0
+xe-0/1/3                down  down
+et-0/2/0                up    up
+et-0/2/0.0              up    up   inet     203.0.113.0/31
+et-0/2/1                up    down
+
+noc@mx-edge1-lab>

@@ -1,0 +1,12 @@
+noc@core2-lab> show bgp summary
+Groups: 3 Peers: 5 Down peers: 2
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               770        540          0          0          0          0
+inet6.0               96         96          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+192.0.2.17            64520     402118     401870       0       0       28w4d21h 320/450/450/0
+192.0.2.21            64521          0          0       0       0        3:41:07 Active
+198.51.100.33         65020       1042       1101       0       2          47:12 Connect
+203.0.113.2           65030      77410      77395       0       1     4d 8:20:16 220/320/320/0
+2001:db8:a::2         64520     401990     401802       0       0       28w4d21h Establ
+  inet6.0: 96/96/96/0

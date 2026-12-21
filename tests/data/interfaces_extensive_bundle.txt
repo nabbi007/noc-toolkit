@@ -1,0 +1,66 @@
+noc@mx-edge1-lab> show interfaces ae0 extensive
+Physical interface: ae0, Enabled, Physical link is Up
+  Interface index: 190, SNMP ifIndex: 580, Generation: 193
+  Description: CORE bundle to mx-core2-lab ae0
+  Link-level type: Ethernet, MTU: 9192, Speed: 2Gbps, BPDU Error: None, Ethernet-Switching Error: None, MAC-REWRITE Error: None, Loopback: Disabled, Source filtering: Disabled, Flow control: Disabled, Minimum links needed: 1, Minimum bandwidth needed: 1bps
+  Device flags   : Present Running
+  Interface flags: SNMP-Traps Internal: 0x4000
+  Current address: 00:00:5e:00:53:f0, Hardware address: 00:00:5e:00:53:f0
+  Last flapped   : 2026-11-05 10:20:44 UTC (6w3d 04:12 ago)
+  Statistics last cleared: Never
+  Traffic statistics:
+   Input  bytes  :       7123456789012            181234560 bps
+   Output bytes  :       6987654321098            162345672 bps
+   Input  packets:          9123456789                21053 pps
+   Output packets:          8987654321                19872 pps
+  Input errors:
+    Errors: 0, Drops: 0, Framing errors: 0, Runts: 0, Giants: 0, Policed discards: 0, Resource errors: 0
+  Output errors:
+    Carrier transitions: 4, Errors: 0, Drops: 0, MTU errors: 0, Resource errors: 0
+  Egress queues: 8 supported, 4 in use
+  Queue counters:       Queued packets  Transmitted packets      Dropped packets
+    0                       8987000000           8987000000                    0
+    1                                0                    0                    0
+    2                                0                    0                    0
+    3                           654321               654321                    0
+  Queue number:         Mapped forwarding classes
+    0                   best-effort
+    1                   expedited-forwarding
+    2                   assured-forwarding
+    3                   network-control
+
+  Logical interface ae0.0 (Index 345) (SNMP ifIndex 590) (Generation 154)
+    Flags: Up SNMP-Traps 0x4004000 Encapsulation: ENET2
+    Statistics        Packets        pps         Bytes          bps
+    Bundle:
+        Input :    9123456789      21053 7123456789012    181234560
+        Output:    8987654321      19872 6987654321098    162345672
+    Adaptive Statistics:
+        Adaptive Adjusts:          0
+        Adaptive Scans  :          0
+        Adaptive Updates:          0
+    Link:
+      ge-0/0/1.0
+        Input :    4561728394      10530 3561728394506     90617280
+        Output:    4493827160       9936 3493827160549     81172836
+      ge-0/0/2.0
+        Input :    4561728395      10523 3561728394506     90617280
+        Output:    4493827161       9936 3493827160549     81172836
+    LACP info:        Role     System             System       Port     Port    Port
+                             priority          identifier   priority   number     key
+      ge-0/0/1.0     Actor        127  00:00:5e:00:53:f0        127        1       1
+      ge-0/0/1.0   Partner        127  00:00:5e:00:53:e0        127        1       1
+      ge-0/0/2.0     Actor        127  00:00:5e:00:53:f0        127        2       1
+      ge-0/0/2.0   Partner        127  00:00:5e:00:53:e0        127        2       1
+    LACP Statistics:       LACP Rx     LACP Tx   Unknown Rx   Illegal Rx
+      ge-0/0/1.0            130412      130398            0            0
+      ge-0/0/2.0            130410      130399            0            0
+    Protocol inet, MTU: 9178
+      Addresses, Flags: Is-Preferred Is-Primary
+        Destination: 192.0.2.16/30, Local: 192.0.2.17, Broadcast: 192.0.2.19, Generation: 170
+    Protocol inet6, MTU: 9178
+      Addresses, Flags: Is-Preferred Is-Primary
+        Destination: 2001:db8:0:10::/64, Local: 2001:db8:0:10::1
+    Generation: 172
+
+noc@mx-edge1-lab>

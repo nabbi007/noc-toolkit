@@ -1,0 +1,21 @@
+noc@mx-core2-lab> show interfaces terse
+Interface               Admin Link Proto    Local                 Remote
+xe-0/0/0                up    up
+xe-0/0/0.0              up    up   aenet    --> ae0.0
+xe-0/0/1                up    up
+xe-0/0/1.0              up    up   aenet    --> ae0.0
+et-0/1/0                up    up
+et-0/1/0.0              up    up   inet     203.0.113.1/31
+                                   inet6    2001:db8:0:20::1/127
+                                            fe80::5e00:ff:fe00:220/64
+ae0                     up    up
+ae0.0                   up    up   inet     192.0.2.18/30
+                                   inet6    2001:db8:0:10::2/64
+                                            fe80::5e00:ff:fe00:2f0/64
+fxp0                    up    up
+fxp0.0                  up    up   inet     203.0.113.131/25
+lo0                     up    up
+lo0.0                   up    up   inet     192.0.2.253           --> 0/0
+                                   inet6    2001:db8::253
+
+noc@mx-core2-lab>

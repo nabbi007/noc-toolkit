@@ -1,0 +1,56 @@
+noc@edge3-lab> show bgp neighbor
+Peer: 192.0.2.45+179 AS 64531  Local: 192.0.2.46+49822 AS 64600
+  Description: CUSTOMER-B site 2
+  Group: EBGP-CUSTOMERS        Routing-Instance: master
+  Forwarding routing-instance: master
+  Type: External    State: Established    Flags: <Sync>
+  Last State: OpenConfirm   Last Event: RecvKeepAlive
+  Last Error: Cease
+  Export: [ EXPORT-CUSTOMER ] Import: [ IMPORT-CUSTOMER-B ]
+  Options: <Preference LocalAddress PeerAS Refresh>
+  Options: <GracefulShutdownRcv>
+  Local Address: 192.0.2.46 Holdtime: 90 Preference: 170
+  Graceful Shutdown Receiver local-preference: 0
+  Number of flaps: 37
+  Last flap event: RecvNotify
+  Error: 'Cease' Sent: 2 Recv: 34
+  Error: 'Hold Timer Expired Error' Sent: 1 Recv: 0
+  Peer ID: 192.0.2.45      Local ID: 192.0.2.250     Active Holdtime: 90
+  Keepalive Interval: 30         Group index: 2    Peer index: 1    SNMP index: 5
+  I/O Session Thread: bgpio-0 State: Enabled
+  BFD: disabled, down
+  Local Interface: ge-0/0/3.0
+  NLRI for restart configured on peer: inet-unicast
+  NLRI advertised by peer: inet-unicast
+  NLRI for this session: inet-unicast
+  Peer supports Refresh capability (2)
+  Peer does not support Restarter functionality
+  Peer supports 4 byte AS extension (peer-as 64531)
+  Peer does not support Addpath
+  Table inet.0 Bit: 20002
+    RIB State: BGP restart is complete
+    Send state: in sync
+    Active prefixes:              2
+    Received prefixes:            15
+    Accepted prefixes:            15
+    Suppressed due to damping:    0
+    Advertised prefixes:          402
+  Last traffic (seconds): Received 21   Sent 9    Checked 21
+  Input messages:  Total 3310   Updates 148     Refreshes 0     Octets 71204
+  Output messages: Total 3402   Updates 190     Refreshes 0     Octets 80112
+  Output Queue[1]: 0            (inet.0, inet-unicast)
+
+Peer: 198.51.100.61 AS 65040   Local: unspecified AS 64600
+  Group: EBGP-CUSTOMERS        Routing-Instance: master
+  Forwarding routing-instance: master
+  Type: External    State: Active         Flags: <>
+  Last State: Idle          Last Event: Start
+  Last Error: Cease
+  Export: [ EXPORT-CUSTOMER ] Import: [ IMPORT-CUSTOMER-C ]
+  Options: <Preference PeerAS Refresh>
+  Options: <GracefulShutdownRcv>
+  Holdtime: 30 Preference: 170
+  Graceful Shutdown Receiver local-preference: 0
+  Number of flaps: 12
+  Last flap event: RecvNotify
+  Error: 'Cease' Sent: 0 Recv: 12

@@ -1,0 +1,96 @@
+noc@mx-edge1-lab> show interfaces et-0/2/0 extensive
+Physical interface: et-0/2/0, Enabled, Physical link is Up
+  Interface index: 158, SNMP ifIndex: 530, Generation: 161
+  Description: CORE: mx-core2-lab et-0/1/0
+  Link-level type: Ethernet, MTU: 9192, MRU: 9200, Speed: 100Gbps, BPDU Error: None, Loop Detect PDU Error: None, Loopback: Disabled, Source filtering: Disabled, Flow control: Enabled
+  Pad to minimum frame size: Disabled
+  Device flags   : Present Running
+  Interface flags: SNMP-Traps Internal: 0x4000
+  Link flags     : None
+  CoS queues     : 8 supported, 8 maximum usable queues
+  Schedulers     : 0
+  Hold-times     : Up 0 ms, Down 0 ms
+  Damping        : half-life: 0 sec, max-suppress: 0 sec, reuse: 0, suppress: 0, state: unsuppressed
+  Current address: 00:00:5e:00:53:20, Hardware address: 00:00:5e:00:53:20
+  Last flapped   : 2026-09-14 03:22:10 UTC (13w6d 08:41 ago)
+  Statistics last cleared: Never
+  Traffic statistics:
+   Input  bytes  :     812345678901234           1824563200 bps
+   Output bytes  :     640123456789012           1402331136 bps
+   Input  packets:        981234567890               214530 pps
+   Output packets:        802345678901               187204 pps
+   IPv6 transit statistics:
+    Input  bytes  :       4123456789012
+    Output bytes  :       3987654321098
+    Input  packets:          5123456789
+    Output packets:          4987654321
+  Input errors:
+    Errors: 0, Drops: 0, Framing errors: 0, Runts: 0, Policed discards: 0, L3 incompletes: 0, L2 channel errors: 0, L2 mismatch timeouts: 0, FIFO errors: 0, Resource errors: 0
+  Output errors:
+    Carrier transitions: 1, Errors: 0, Drops: 0, Collisions: 0, Aged packets: 0, FIFO errors: 0, HS link CRC errors: 0, MTU errors: 0, Resource errors: 0
+  Egress queues: 8 supported, 4 in use
+  Queue counters:       Queued packets  Transmitted packets      Dropped packets
+    0                     798123456789         798123456789                    0
+    1                                0                    0                    0
+    2                                0                    0                    0
+    3                       4222222112           4222222112                    0
+  Queue number:         Mapped forwarding classes
+    0                   best-effort
+    1                   expedited-forwarding
+    2                   assured-forwarding
+    3                   network-control
+  Active alarms  : None
+  Active defects : None
+  PCS statistics                      Seconds
+    Bit errors                             0
+    Errored blocks                         0
+  Ethernet FEC statistics              Errors
+    FEC Corrected Errors                 1422
+    FEC Uncorrected Errors                  0
+    FEC Corrected Errors Rate               0
+    FEC Uncorrected Errors Rate             0
+  MAC statistics:                      Receive         Transmit
+    Total octets                812345678901234  640123456789012
+    Total packets                  981234567890     802345678901
+    Unicast packets                981230000000     802340000000
+    Broadcast packets                      1204             1187
+    Multicast packets                   4566686          5677714
+    CRC/Align errors                          0                0
+    FIFO errors                               0                0
+    MAC control frames                        0                0
+    MAC pause frames                          0                0
+    Oversized frames                          0
+    Jabber frames                             0
+    Fragment frames                           0
+    VLAN tagged frames                        0
+    Code violations                           0
+  Packet Forwarding Engine configuration:
+    Destination slot: 0 (0x00)
+  CoS information:
+    Direction : Output
+    CoS transmit queue               Bandwidth               Buffer Priority   Limit
+                              %            bps     %           usec
+    0 best-effort            95    95000000000    95              0      low    none
+    3 network-control         5     5000000000     5              0      low    none
+  Interface transmit statistics: Disabled
+
+  Logical interface et-0/2/0.0 (Index 340) (SNMP ifIndex 560) (Generation 150)
+    Flags: Up SNMP-Traps 0x4004000 Encapsulation: ENET2
+    Traffic statistics:
+     Input  bytes  :     812345678900000
+     Output bytes  :     640123456780000
+     Input  packets:        981234567000
+     Output packets:        802345678000
+    Protocol inet, MTU: 9178
+    Max nh cache: 75000, New hold nh limit: 75000, Curr nh cnt: 1, Curr new hold cnt: 0, NH drop cnt: 0
+    Generation: 180, Route table: 0
+      Flags: Sendbroadcast-pkt-to-re
+      Addresses, Flags: Is-Preferred Is-Primary
+        Destination: 203.0.113.0/31, Local: 203.0.113.0, Broadcast: Unspecified, Generation: 160
+    Protocol inet6, MTU: 9178
+      Addresses, Flags: Is-Preferred Is-Primary
+        Destination: 2001:db8:0:20::/127, Local: 2001:db8:0:20::
+    Generation: 162
+    Protocol mpls, MTU: 9166, Maximum labels: 3, Generation: 183, Route table: 0
+
+noc@mx-edge1-lab>

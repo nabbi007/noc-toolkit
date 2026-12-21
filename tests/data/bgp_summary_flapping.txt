@@ -1,0 +1,15 @@
+noc@edge3-lab> show bgp summary
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 2 Peers: 4 Down peers: 1
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0
+                     615        402          0          0          0          0
+inet6.0
+                      58         58          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+192.0.2.41            64530     250311     250190       0       0   11w2d 6:30:44 400/600/600/0
+192.0.2.45            64531       3310       3402       0      37           1:12 2/15/15/0
+198.51.100.61         65040        912       1004       0      12             38 Active
+2001:db8:c::41        64530     250102     250055       0       0   11w2d 6:30:10 Establ
+  inet6.0: 58/58/58/0

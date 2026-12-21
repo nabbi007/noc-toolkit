@@ -1,0 +1,73 @@
+noc@mx-edge1-lab> show interfaces xe-0/1/2 extensive
+Physical interface: xe-0/1/2, Enabled, Physical link is Up
+  Interface index: 152, SNMP ifIndex: 524, Generation: 155
+  Description: PROVIDER-X circuit LAB-10G-0042 to mx-core2-lab
+  Link-level type: Ethernet, MTU: 1514, MRU: 1522, LAN-PHY mode, Speed: 10Gbps, BPDU Error: None, Loop Detect PDU Error: None, MAC-REWRITE Error: None, Loopback: None, Source filtering: Disabled, Flow control: Enabled
+  Pad to minimum frame size: Disabled
+  Device flags   : Present Running
+  Interface flags: SNMP-Traps Internal: 0x4000
+  Link flags     : None
+  CoS queues     : 8 supported, 8 maximum usable queues
+  Hold-times     : Up 0 ms, Down 0 ms
+  Damping        : half-life: 0 sec, max-suppress: 0 sec, reuse: 0, suppress: 0, state: unsuppressed
+  Current address: 00:00:5e:00:53:12, Hardware address: 00:00:5e:00:53:12
+  Last flapped   : 2026-12-20 13:48:02 UTC (00:37:45 ago)
+  Statistics last cleared: 2026-12-01 09:00:00 UTC (2w5d 05:25 ago)
+  Traffic statistics:
+   Input  bytes  :        912345678901            412563200 bps
+   Output bytes  :        740123456789            302331136 bps
+   Input  packets:          1234567890                48530 pps
+   Output packets:          1023456789                37204 pps
+  Input errors:
+    Errors: 1204, Drops: 0, Framing errors: 1204, Runts: 3, Policed discards: 12, L3 incompletes: 0, L2 channel errors: 0, L2 mismatch timeouts: 0, FIFO errors: 0, Resource errors: 0
+  Output errors:
+    Carrier transitions: 23, Errors: 0, Drops: 418, Collisions: 0, Aged packets: 0, FIFO errors: 0, HS link CRC errors: 0, MTU errors: 0, Resource errors: 0
+  Egress queues: 8 supported, 4 in use
+  Queue counters:       Queued packets  Transmitted packets      Dropped packets
+    0                       1023450000           1023449582                  418
+    1                                0                    0                    0
+    2                                0                    0                    0
+    3                             6789                 6789                    0
+  Queue number:         Mapped forwarding classes
+    0                   best-effort
+    1                   expedited-forwarding
+    2                   assured-forwarding
+    3                   network-control
+  Active alarms  : None
+  Active defects : None
+  PCS statistics                      Seconds
+    Bit errors                            41
+    Errored blocks                        57
+  MAC statistics:                      Receive         Transmit
+    Total octets                   912345678901     740123456789
+    Total packets                    1234567890       1023456789
+    Unicast packets                  1234500000       1023400000
+    Broadcast packets                       904              880
+    Multicast packets                     66986            55909
+    CRC/Align errors                       1187                0
+    FIFO errors                               0                0
+    MAC control frames                        0                0
+    MAC pause frames                          0                0
+    Oversized frames                          0
+    Jabber frames                             0
+    Fragment frames                          17
+    VLAN tagged frames                        0
+    Code violations                           0
+  Packet Forwarding Engine configuration:
+    Destination slot: 0 (0x00)
+  Interface transmit statistics: Disabled
+
+  Logical interface xe-0/1/2.0 (Index 336) (SNMP ifIndex 556) (Generation 146)
+    Description: unit 0 towards core2
+    Flags: Up SNMP-Traps 0x4004000 Encapsulation: ENET2
+    Traffic statistics:
+     Input  bytes  :        912345670000
+     Output bytes  :        740123450000
+     Input  packets:          1234560000
+     Output packets:          1023450000
+    Protocol inet, MTU: 1500
+      Addresses, Flags: Is-Preferred Is-Primary
+        Destination: 192.0.2.24/30, Local: 192.0.2.25, Broadcast: 192.0.2.27, Generation: 156
+    Protocol multiservice, MTU: Unlimited, Generation: 185, Route table: 0
+
+noc@mx-edge1-lab>

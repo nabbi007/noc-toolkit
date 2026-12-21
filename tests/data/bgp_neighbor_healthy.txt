@@ -1,0 +1,89 @@
+noc@edge1-lab> show bgp neighbor
+Peer: 192.0.2.1+179 AS 64512   Local: 192.0.2.2+52410 AS 64600
+  Description: TRANSIT-A primary
+  Group: EBGP-TRANSIT          Routing-Instance: master
+  Forwarding routing-instance: master
+  Type: External    State: Established    Flags: <Sync>
+  Last State: OpenConfirm   Last Event: RecvKeepAlive
+  Last Error: None
+  Export: [ EXPORT-TRANSIT ] Import: [ IMPORT-TRANSIT ]
+  Options: <Preference LocalAddress PeerAS Refresh>
+  Options: <GracefulShutdownRcv>
+  Local Address: 192.0.2.2 Holdtime: 90 Preference: 170
+  Graceful Shutdown Receiver local-preference: 0
+  Number of flaps: 0
+  Peer ID: 192.0.2.1       Local ID: 192.0.2.254     Active Holdtime: 90
+  Keepalive Interval: 30         Group index: 0    Peer index: 0    SNMP index: 0
+  I/O Session Thread: bgpio-0 State: Enabled
+  BFD: disabled, down
+  Local Interface: ge-0/0/0.0
+  NLRI for restart configured on peer: inet-unicast
+  NLRI advertised by peer: inet-unicast
+  NLRI for this session: inet-unicast
+  Peer supports Refresh capability (2)
+  Stale routes from peer are kept for: 300
+  Peer does not support Restarter functionality
+  NLRI that restart is negotiated for: inet-unicast
+  NLRI of received end-of-rib markers: inet-unicast
+  NLRI of all end-of-rib markers sent: inet-unicast
+  Peer does not support LLGR Restarter functionality
+  Peer supports 4 byte AS extension (peer-as 64512)
+  Peer does not support Addpath
+  Table inet.0 Bit: 20000
+    RIB State: BGP restart is complete
+    Send state: in sync
+    Active prefixes:              612
+    Received prefixes:            904
+    Accepted prefixes:            904
+    Suppressed due to damping:    0
+    Advertised prefixes:          12
+  Last traffic (seconds): Received 14   Sent 3    Checked 14
+  Input messages:  Total 184223 Updates 2210    Refreshes 0     Octets 3712345
+  Output messages: Total 183970 Updates 44      Refreshes 0     Octets 3496012
+  Output Queue[1]: 0            (inet.0, inet-unicast)
+
+Peer: 2001:db8:ffff::2+179 AS 64600 Local: 2001:db8:ffff::1+58112 AS 64600
+  Group: IBGP-CORE             Routing-Instance: master
+  Forwarding routing-instance: master
+  Type: Internal    State: Established    Flags: <Sync>
+  Last State: OpenConfirm   Last Event: RecvKeepAlive
+  Last Error: None
+  Options: <Preference LocalAddress Refresh>
+  Options: <GracefulShutdownRcv>
+  Local Address: 2001:db8:ffff::1 Holdtime: 90 Preference: 170
+  Graceful Shutdown Receiver local-preference: 0
+  Number of flaps: 0
+  Peer ID: 192.0.2.253     Local ID: 192.0.2.254     Active Holdtime: 30
+  Keepalive Interval: 10         Group index: 1    Peer index: 0    SNMP index: 1
+  I/O Session Thread: bgpio-0 State: Enabled
+  BFD: disabled, down
+  NLRI for restart configured on peer: inet-unicast inet6-unicast
+  NLRI advertised by peer: inet-unicast inet6-unicast
+  NLRI for this session: inet-unicast inet6-unicast
+  Peer supports Refresh capability (2)
+  Peer does not support Restarter functionality
+  Peer supports 4 byte AS extension (peer-as 64600)
+  Peer does not support Addpath
+  Table inet.0 Bit: 20001
+    RIB State: BGP restart is complete
+    Send state: in sync
+    Active prefixes:              1210
+    Received prefixes:            1842
+    Accepted prefixes:            1842
+    Suppressed due to damping:    0
+    Advertised prefixes:          630
+  Table inet6.0 Bit: 30001
+    RIB State: BGP restart is complete
+    Send state: in sync
+    Active prefixes:              301
+    Received prefixes:            426
+    Accepted prefixes:            420
+    Suppressed due to damping:    0
+    Advertised prefixes:          88
+  Last traffic (seconds): Received 2    Sent 7    Checked 2
+  Input messages:  Total 90877  Updates 5120    Refreshes 0     Octets 2201764
+  Output messages: Total 91102  Updates 1904    Refreshes 0     Octets 1988120
+  Output Queue[2]: 0            (inet.0, inet-unicast)
+  Output Queue[3]: 0            (inet6.0, inet6-unicast)
+
+noc@edge1-lab>
