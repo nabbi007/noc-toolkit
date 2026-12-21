@@ -1,0 +1,48 @@
+noc@core1-lon> show isis adjacency detail
+core2-lon
+  Interface: ae0.0, Level: 2, State: Up, Expires in 22 secs
+  Priority: 0, Up/Down transitions: 1, Last transition: 14w2d 06:41:18 ago
+  Circuit type: 2, Speaks: IP, IPv6
+  Topologies: Unicast
+  Restart capable: Yes, Adjacency advertisement: Advertise
+  IP addresses: 192.0.2.34
+  IPv6 addresses: fe80::5e00:ff:fe00:2f0
+  Level 2 IPv4 Adj-SID: 24
+
+core1-ams
+  Interface: ae2.0, Level: 2, State: Up, Expires in 25 secs
+  Priority: 0, Up/Down transitions: 3, Last transition: 2d 11:07:52 ago
+  Circuit type: 2, Speaks: IP, IPv6
+  Topologies: Unicast
+  Restart capable: Yes, Adjacency advertisement: Advertise
+  IP addresses: 192.0.2.41
+  IPv6 addresses: fe80::5e00:ff:fe00:1f2
+  Level 2 IPv4 Adj-SID: 25
+
+edge1-lon
+  Interface: et-0/1/0.0, Level: 2, State: Initializing, Expires in 26 secs
+  Priority: 0, Up/Down transitions: 8, Last transition: 00:03:12 ago
+  Circuit type: 2, Speaks: IP, IPv6
+  Topologies: Unicast
+  Restart capable: Yes, Adjacency advertisement: Suppress
+  IP addresses: 192.0.2.50
+
+rr1-lon
+  Interface: xe-0/2/0.0, Level: 2, State: Up, Expires in 7 secs
+  Priority: 64, Up/Down transitions: 1, Last transition: 9w5d 19:30:04 ago
+  Circuit type: 2, Speaks: IP, IPv6, MAC address: 2c:6b:f5:9d:02:c2
+  Topologies: Unicast
+  Restart capable: Yes, Adjacency advertisement: Advertise
+  LAN id: rr1-lon.02, IP addresses: 192.0.2.66
+  IPv6 addresses: fe80::2e6b:f5ff:fe9d:2c2
+
+agg1-lon
+  Interface: xe-0/2/1.0, Level: 3, State: Up, Expires in 20 secs
+  Priority: 0, Up/Down transitions: 1, Last transition: 5w1d 02:15:40 ago
+  Circuit type: 3, Speaks: IP, IPv6
+  Topologies: Unicast
+  Restart capable: Yes, Adjacency advertisement: Advertise
+  IP addresses: 192.0.2.73
+  IPv6 addresses: fe80::5e00:ff:fe00:410
+
+noc@core1-lon>

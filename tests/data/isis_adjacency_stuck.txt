@@ -1,0 +1,10 @@
+noc@core2-fra> show isis adjacency
+Interface             System         L State        Hold (secs) SNPA
+ae0.0                 core1-fra      2  Up                   23
+ae3.0                 core2-ams      2  Up                   20
+et-0/1/0.0            edge1-fra      2  Initializing         25
+et-0/1/1.0            edge2-fra      2  Down                  0
+xe-0/2/0.0            rr1-fra        2  Up                    8  2c:6b:f5:7e:10:c2
+xe-0/2/1.0            1920.0000.2031 2  Up                   26
+
+noc@core2-fra>
