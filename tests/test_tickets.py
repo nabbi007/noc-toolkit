@@ -7,7 +7,14 @@ import pytest
 import noctk.tickets
 from noctk.cli import main, run_ticket
 from noctk.registry import ParseError
-from noctk.tickets import HEALTHY, NO_PEERS, TICKETS, bgp_ticket, ticket_bgp
+from noctk.tickets import (
+    HEALTHY,
+    NO_PEERS,
+    TICKETS,
+    bgp_sentences,
+    bgp_ticket,
+    ticket_bgp,
+)
 from noctk.triage import NEIGHBOR, SUMMARY, BgpTriage, PeerProblem, triage_bgp
 
 DATA = Path(__file__).parent / "data"
@@ -311,3 +318,8 @@ def test_cli_ticket_help(capsys: pytest.CaptureFixture[str]) -> None:
         main(["ticket", "--help"])
     assert exc.value.code == 0
     assert "ticket to write: bgp" in " ".join(capsys.readouterr().out.split())
+
+
+def test_bgp_sentences_needs_room_for_two() -> None:
+    with pytest.raises(ValueError, match="at least 2"):
+        bgp_sentences(BgpTriage(SUMMARY, 9, peers(3)), 1)

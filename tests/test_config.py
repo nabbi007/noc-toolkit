@@ -20,7 +20,7 @@ def test_tests_use_fake_home_not_the_real_one(fake_home: Path) -> None:
 
 def test_defaults_when_no_file_and_no_env() -> None:
     assert load_config() == Config(
-        log_level="WARNING", output_format="text", netbox_url=None
+        log_level="WARNING", output_format="text", netbox_url=None, timezone="UTC"
     )
 
 
@@ -133,6 +133,8 @@ def test_unknown_key_is_an_error(tmp_path: Path) -> None:
         ('netbox_url = "netbox.example.net"', "netbox_url must be an http://"),
         ('netbox_url = "ftp://netbox.example.net"', "netbox_url must be an http://"),
         ('netbox_url = "https://"', "netbox_url must be an http://"),
+        ('timezone = "Lagos"', "timezone: unknown time zone 'Lagos'"),
+        ("timezone = 1", "timezone must be a string, got int 1"),
     ],
 )
 def test_bad_file_value_names_file_and_key(
@@ -150,6 +152,7 @@ def test_bad_file_value_names_file_and_key(
         ("NOCTK_LOG_LEVEL", "LOUD", "NOCTK_LOG_LEVEL must be one of"),
         ("NOCTK_OUTPUT_FORMAT", "xml", "NOCTK_OUTPUT_FORMAT must be one of"),
         ("NOCTK_NETBOX_URL", "netbox", "NOCTK_NETBOX_URL must be an http://"),
+        ("NOCTK_TIMEZONE", "Mars/Base", "NOCTK_TIMEZONE: unknown time zone"),
     ],
 )
 def test_bad_env_value_names_the_variable(var: str, value: str, expected: str) -> None:
@@ -207,3 +210,10 @@ def test_cli_bad_env_value_exits_2(
     monkeypatch.setenv("NOCTK_OUTPUT_FORMAT", "xml")
     assert main([]) == 2
     assert "NOCTK_OUTPUT_FORMAT must be one of" in capsys.readouterr().err
+
+
+def test_timezone_from_file_then_env(tmp_path: Path) -> None:
+    path = write(tmp_path / "c.toml", 'timezone = " Africa/Lagos "\n')
+    assert load_config(path).timezone == "Africa/Lagos"
+    env = {"NOCTK_TIMEZONE": "Europe/London"}
+    assert load_config(path, env=env).timezone == "Europe/London"

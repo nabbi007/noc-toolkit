@@ -8,6 +8,7 @@ Example ``~/.noctk.toml``::
     log_level = "INFO"
     output_format = "json"
     netbox_url = "https://netbox.example.net"
+    timezone = "Africa/Lagos"
 """
 
 import os
@@ -17,6 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, get_args
 from urllib.parse import urlsplit
+
+from noctk.downtime import DowntimeError, load_zone
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 OutputFormat = Literal["text", "json", "md"]
@@ -31,6 +34,7 @@ ENV_VARS: dict[str, str] = {
     "NOCTK_LOG_LEVEL": "log_level",
     "NOCTK_OUTPUT_FORMAT": "output_format",
     "NOCTK_NETBOX_URL": "netbox_url",
+    "NOCTK_TIMEZONE": "timezone",
 }
 
 
@@ -43,6 +47,8 @@ class Config:
     log_level: LogLevel = "WARNING"
     output_format: OutputFormat = "text"
     netbox_url: str | None = None
+    timezone: str = "UTC"
+    """IANA time zone name for times typed on the command line."""
 
 
 def default_config_path() -> Path:
@@ -136,8 +142,18 @@ def _validate_url(value: object, where: str) -> str:
     return text
 
 
+def _validate_timezone(value: object, where: str) -> str:
+    text = _require_str(value, where)
+    try:
+        load_zone(text)
+    except DowntimeError as exc:
+        raise ConfigError(f"{where}: {exc}") from None
+    return text
+
+
 _VALIDATORS: dict[str, Callable[[object, str], Any]] = {
     "log_level": _validate_log_level,
     "output_format": _validate_output_format,
     "netbox_url": _validate_url,
+    "timezone": _validate_timezone,
 }

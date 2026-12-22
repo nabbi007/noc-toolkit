@@ -86,23 +86,37 @@ def _short(problem: PeerProblem) -> str:
     return f"{problem.address} ({asn}{what})"
 
 
-def bgp_ticket(result: BgpTriage) -> str:
-    """Word a BGP triage result as 2 to 4 plain sentences on one line."""
+def bgp_sentences(result: BgpTriage, limit: int = MAX_SENTENCES) -> list[str]:
+    """The plain sentences for a triage with problems, at most ``limit`` (2+).
+
+    One peer gives two sentences. Up to ``limit`` peers give one each, worst
+    first. More than that: the ``limit - 1`` worst get one each, and a last
+    sentence names the rest. Returns no sentences if there are no problems.
+    """
+    if limit < 2:
+        raise ValueError(f"limit must be at least 2, got {limit}")
     problems = result.problems
     if not problems:
-        return HEALTHY if result.peer_count else NO_PEERS
+        return []
     if len(problems) == 1:
         (only,) = problems
-        return f"{_who(only)} {_state(only)}. {_details_sentence(only)}"
-    if len(problems) <= MAX_SENTENCES:
-        return " ".join(_peer_sentence(p) for p in problems)
-    shown = MAX_SENTENCES - 1
+        return [f"{_who(only)} {_state(only)}.", _details_sentence(only)]
+    if len(problems) <= limit:
+        return [_peer_sentence(p) for p in problems]
+    shown = limit - 1
     rest = problems[shown:]
     closing = (
         f"{len(rest)} more peers also have problems: "
         f"{', '.join(_short(p) for p in rest)}."
     )
-    return " ".join([*(_peer_sentence(p) for p in problems[:shown]), closing])
+    return [*(_peer_sentence(p) for p in problems[:shown]), closing]
+
+
+def bgp_ticket(result: BgpTriage) -> str:
+    """Word a BGP triage result as 2 to 4 plain sentences on one line."""
+    if not result.problems:
+        return HEALTHY if result.peer_count else NO_PEERS
+    return " ".join(bgp_sentences(result, MAX_SENTENCES))
 
 
 def ticket_bgp(text: str) -> str:

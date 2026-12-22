@@ -11,6 +11,8 @@ from typing import Any
 
 from noctk import __version__
 from noctk.config import ConfigError, default_config_path, load_config
+from noctk.downtime import DowntimeError, downtime, load_zone
+from noctk.emails import EMAILS, Circuit, check_date, check_field
 from noctk.logging_setup import configure_logging
 from noctk.registry import (
     FilterValueError,
@@ -74,6 +76,18 @@ def move_bare_number_flags(argv: Sequence[str]) -> list[str]:
         bare = token in flags and i + 1 < len(argv) and not _is_number(argv[i + 1])
         (moved if bare else kept).append(token)
     return kept + moved
+
+
+def _checked(check: Callable[[str, str], str], name: str) -> Callable[[str], str]:
+    """An argparse ``type`` that runs ``check`` and reports its ValueError."""
+
+    def convert(value: str) -> str:
+        try:
+            return check(value, name)
+        except ValueError as exc:
+            raise argparse.ArgumentTypeError(str(exc)) from None
+
+    return convert
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -167,6 +181,71 @@ def build_parser() -> argparse.ArgumentParser:
         "file",
         metavar="FILE",
         help="file holding the command output, or - for standard input",
+    )
+    email = subcommands.add_parser(
+        "email",
+        help="write an incident email to a provider from saved router output",
+        description=(
+            "Parse a file of router command output and print an incident "
+            "email, subject line first, to send to the circuit provider."
+        ),
+    )
+    email.add_argument(
+        "email_name",
+        metavar="WHAT",
+        choices=sorted(EMAILS),
+        help=f"email to write: {', '.join(sorted(EMAILS))}",
+    )
+    email.add_argument(
+        "file",
+        metavar="FILE",
+        help="file holding the command output, or - for standard input",
+    )
+    email.add_argument(
+        "--circuit",
+        required=True,
+        metavar="ID",
+        type=_checked(check_field, "circuit ID"),
+        help="circuit ID, as the provider knows it",
+    )
+    email.add_argument(
+        "--route",
+        required=True,
+        metavar="ROUTE",
+        type=_checked(check_field, "route"),
+        help="route and capacity, such as 'Lagos-Accra 10G'",
+    )
+    email.add_argument(
+        "--date",
+        required=True,
+        metavar="DD/MM/YYYY",
+        type=_checked(lambda value, _name: check_date(value), "date"),
+        help="date of the incident",
+    )
+    outage = subcommands.add_parser(
+        "downtime",
+        help="print how long an outage has lasted",
+        description=(
+            "Print the time from --start to --end, or to now, such as 4h35m "
+            "or 2d 3h10m. Both times are wall-clock times in --tz."
+        ),
+    )
+    outage.add_argument(
+        "--start",
+        required=True,
+        metavar="'DD/MM/YYYY HH:MM'",
+        help="when the outage began",
+    )
+    outage.add_argument(
+        "--end",
+        metavar="'DD/MM/YYYY HH:MM'",
+        help="when it ended (default: now)",
+    )
+    outage.add_argument(
+        "--tz",
+        metavar="ZONE",
+        help="IANA time zone of the times, such as Africa/Lagos "
+        "(default: timezone from the config, else UTC)",
     )
     triage = subcommands.add_parser(
         "triage",
@@ -271,6 +350,33 @@ def run_report(report_name: str, file: str) -> int:
 def run_ticket(ticket_name: str, file: str) -> int:
     """Print the named ticket text for ``file``; see run_message."""
     return run_message("ticket", TICKETS, ticket_name, file)
+
+
+def run_email(email_name: str, file: str, circuit: Circuit) -> int:
+    """Print the named email for ``file`` and ``circuit``; see run_message."""
+
+    def with_circuit(make: Callable[[str, Circuit], str]) -> Callable[[str], str]:
+        return lambda text: make(text, circuit)
+
+    makers = {name: with_circuit(make) for name, make in EMAILS.items()}
+    return run_message("email", makers, email_name, file)
+
+
+def run_downtime(start: str, end: str | None, tz: str | None, default_tz: str) -> int:
+    """Print the outage length; ``tz`` is --tz, ``default_tz`` the config's.
+
+    Returns 0, or 2 for any bad input.
+    """
+    try:
+        if tz is not None:
+            try:
+                load_zone(tz)
+            except DowntimeError as exc:
+                raise DowntimeError(f"--tz: {exc}") from None
+        print(downtime(start, end, tz or default_tz))
+    except DowntimeError as exc:
+        return fail(str(exc))
+    return 0
 
 
 def run_triage(triage_name: str, file: str, output_format: str) -> int:
@@ -410,6 +516,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run_report(args.report_name, args.file)
     if args.subcommand == "ticket":
         return run_ticket(args.ticket_name, args.file)
+    if args.subcommand == "downtime":
+        return run_downtime(args.start, args.end, args.tz, config.timezone)
+    if args.subcommand == "email":
+        circuit = Circuit(args.circuit, args.route, args.date)
+        return run_email(args.email_name, args.file, circuit)
     parser.print_help()
     return 0
 
